@@ -8,6 +8,7 @@ import About from './about/About';
 import Contact from './contact/Contact';
 import Project from './project/project';
 import './site-base.scss';
+import Pricing from './pricing/Pricing';
 
 export default function Page() {
   return (
@@ -19,6 +20,7 @@ export default function Page() {
       <SiteGlowCursor />
       <main id="main-content">
         <Home />
+        <Pricing />
         <Project />
         <Nfc />
         <Process />

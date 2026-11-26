@@ -9,6 +9,8 @@ import { faBolt, faUtensils, faAddressCard } from '@fortawesome/free-solid-svg-i
 import FadeIn from '../components/scroll/FadeIn';
 import ArrowIcon from '../components/arrow-icon/ArrowIcon';
 import styles from './nfc.module.scss';
+import { draftNotice, nfcOffers } from '../pricing/pricing-content';
+import pricingStyles from '../pricing/pricing.module.scss';
 
 const useCases = [
   {
@@ -111,15 +113,30 @@ export default function Nfc() {
             <p className="eyebrow">Alcuni esempi di utilizzo</p>
             <span />
           </FadeIn>
+          <p className={pricingStyles.nfcNote}>
+            {draftNotice}. Prezzi per singola tessera. Creazione di pagine digitali, spedizione e
+            quantità multiple da preventivare separatamente.
+          </p>
           <div className={styles.examplesGrid}>
             {useCases.map((useCase, index) => (
               <FadeIn key={useCase.title} delay={index * 0.07} className={styles.exampleWrap}>
-                <NfcExample details={useCase} className={styles.example}>
+                <NfcExample
+                  details={{
+                    ...useCase,
+                    pricing: nfcOffers[useCase.title as keyof typeof nfcOffers],
+                  }}
+                  className={styles.example}
+                >
                   <span className={styles.exampleIcon}>
                     <Icon icon={useCase.icon} />
                   </span>
                   <h3>{useCase.title}</h3>
                   <p>{useCase.text}</p>
+                  <div className={pricingStyles.nfcPrice}>
+                    <strong>da {nfcOffers[useCase.title as keyof typeof nfcOffers].price}</strong>
+                    <small>{nfcOffers[useCase.title as keyof typeof nfcOffers].scope}</small>
+                    <small>Bozza · prezzo dimostrativo</small>
+                  </div>
                   <span className={styles.exampleArrow}>
                     <ArrowIcon />
                   </span>

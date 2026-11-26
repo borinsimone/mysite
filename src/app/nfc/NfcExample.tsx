@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Image, { type StaticImageData } from 'next/image';
 import ArrowIcon from '../components/arrow-icon/ArrowIcon';
 import styles from './nfc-modal.module.scss';
+import pricingStyles from '../pricing/pricing.module.scss';
 
 export interface NfcExampleDetails {
   title: string;
@@ -13,6 +14,7 @@ export interface NfcExampleDetails {
   steps: string[];
   image: StaticImageData;
   imageAlt: string;
+  pricing?: { price: string; scope: string };
 }
 
 export default function NfcExample({
@@ -132,6 +134,16 @@ function ExampleModal({
           <h2 id={`${id}-title`} ref={title} tabIndex={-1}>
             {details.title}
           </h2>
+          {details.pricing && (
+            <div className={pricingStyles.nfcPrice}>
+              <strong>da {details.pricing.price}</strong>
+              <small>{details.pricing.scope}</small>
+              <small>
+                Bozza · importo dimostrativo. Pagina digitale e spedizione escluse; IVA da
+                confermare.
+              </small>
+            </div>
+          )}
           <p className={styles.service}>{details.service}</p>
           <div className={styles.scenario}>
             <h3>Immagina questa situazione</h3>

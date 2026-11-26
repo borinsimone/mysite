@@ -13,6 +13,7 @@ export default function Footer() {
           </span>
         </a>
         <nav aria-label="Navigazione footer">
+          <a href="#prezzi">Prezzi</a>
           <a href="#portfolio">Progetti</a>
           <a href="#method">Metodo</a>
           <a href="#services">Servizi</a>

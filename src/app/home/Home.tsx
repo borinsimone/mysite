@@ -4,6 +4,8 @@ import HeroBackground from './HeroBackground';
 import TechText from '../components/tech-text/TechText';
 import { expertise } from '../site-content';
 import * as motion from 'motion/react-client';
+import { draftNotice, starterPrice } from '../pricing/pricing-content';
+import pricingStyles from '../pricing/pricing.module.scss';
 
 function reveal(delay: number) {
   return {
@@ -58,12 +60,16 @@ export default function Home() {
               Progetto interfacce veloci e curate che comunicano con chiarezza e mettono in risalto
               il valore di ciò che fai.
             </motion.p>
+            <a className={pricingStyles.heroPrice} href="#prezzi">
+              <strong>Siti vetrina da {starterPrice}</strong>
+              <small>{draftNotice}</small>
+            </a>
             <div className="button-row">
               <motion.a className="pill primary fade-in" href="#contact" {...reveal(0.32)}>
                 Inizia il tuo progetto <ArrowIcon />
               </motion.a>
-              <motion.a className="pill fade-in" href="#method" {...reveal(0.4)}>
-                Scopri di più <ArrowIcon direction="down" />
+              <motion.a className="pill fade-in" href="#prezzi" {...reveal(0.4)}>
+                Vedi i prezzi <ArrowIcon direction="down" />
               </motion.a>
             </div>
           </div>

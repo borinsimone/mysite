@@ -8,6 +8,7 @@ import './Navbar.css';
 
 const links = [
   { id: 'home', label: 'Home' },
+  { id: 'prezzi', label: 'Prezzi' },
   { id: 'portfolio', label: 'Progetti' },
   { id: 'method', label: 'Metodo' },
   { id: 'services', label: 'Servizi' },
